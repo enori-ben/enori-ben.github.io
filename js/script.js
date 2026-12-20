@@ -2,8 +2,10 @@ const root = document.documentElement;
 const themeToggle = document.getElementById("themeToggle");
 const langToggle = document.getElementById("langToggle");
 const langLabel = document.getElementById("langLabel");
+const siteHeader = document.getElementById("siteHeader");
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Translations (English / Arabic)
 const TRANSLATIONS = {
@@ -73,7 +75,7 @@ const TRANSLATIONS = {
     heroBadge: "الموقع الرسمي • الجزائر 🇩🇿",
     heroTitle: "نورالدين <span>بن عتوس</span>",
     heroSubtitle: "طالب ماجستير في الذكاء الاصطناعي وعلوم البيانات",
-    heroLead: "أطوّر حلولاً عملية في تعلّم الآلة وعلوم البيانات وتطبيقات أندرويد — وأشارك برامج تدريبية منظّمة لبناء جسم متناسق عبر Ennori Performance.",
+    heroLead: "أطوّر حلولاً عملية في تعلّم الآلة وعلوم البيانات وتطبيقات أندرويد — وأشارك برامج تدريبية منظّمة لبناء جسم متناسق عبر <span dir=\"ltr\">Ennori Performance</span>.",
     skill1: "الذكاء الاصطناعي وتعلّم الآلة",
     skill2: "علوم البيانات",
     skill3: "تطوير تطبيقات أندرويد",
@@ -82,7 +84,7 @@ const TRANSLATIONS = {
     portraitNote: "ابنِ. تعلّم. تطوّر.",
     transformKicker: "نتائج حقيقية",
     transformTitle: "تحوّل الجسم",
-    transformIntro: "تطوّر طبيعي وحقيقي مبني على الاستمرارية ونفس المبادئ المنظّمة الموجودة داخل دليل The Aesthetic Blueprint.",
+    transformIntro: "تطوّر طبيعي وحقيقي مبني على الاستمرارية والمبادئ المنظّمة نفسها الموجودة داخل دليل <span dir=\"ltr\">The Aesthetic Blueprint</span>.",
     tagBefore: "قبل",
     tagAfter: "بعد",
     reelsTitle: "مقاطع فيديو التحوّل على إنستغرام",
@@ -108,7 +110,7 @@ const TRANSLATIONS = {
     about1Desc: "أدرس الماجستير في الذكاء الاصطناعي وعلوم البيانات، وأركّز على تحويل النظريات إلى أنظمة عملية مفيدة.",
     about2Title: "البرمجة وأندرويد",
     about2Desc: "أصمّم تطبيقات بسيطة وسريعة على أندرويد والويب مع اهتمام كبير بتجربة المستخدم النظيفة.",
-    about3Title: "Ennori Performance",
+    about3Title: "<span dir=\"ltr\">Ennori Performance</span>",
     about3Desc: "أشارك أسس التدريب المنظّم وبرامج اللياقة العملية المبنية على الالتزام والاستمرارية.",
     linksKicker: "القنوات الرسمية",
     linksTitle: "تواصل معي",
@@ -229,18 +231,24 @@ function setActiveNav(sectionId) {
 }
 
 function updateActiveNavOnScroll() {
+  const scrollTop = window.scrollY;
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
+
+  root.style.setProperty("--scroll-progress", progress.toFixed(4));
+  if (siteHeader) {
+    siteHeader.classList.toggle("scrolled", scrollTop > 16);
+  }
+
   if (sections.length === 0) return;
 
-  const atBottom =
-    Math.ceil(window.innerHeight + window.scrollY) >=
-    document.documentElement.scrollHeight - 40;
-
+  const atBottom = Math.ceil(window.innerHeight + scrollTop) >= document.documentElement.scrollHeight - 40;
   if (atBottom) {
     setActiveNav(sections[sections.length - 1].id);
     return;
   }
 
-  const probeY = window.scrollY + Math.min(220, window.innerHeight * 0.35);
+  const probeY = scrollTop + Math.min(220, window.innerHeight * 0.35);
   let activeId = sections[0].id;
 
   for (const section of sections) {
@@ -251,9 +259,120 @@ function updateActiveNavOnScroll() {
   setActiveNav(activeId);
 }
 
-window.addEventListener("scroll", updateActiveNavOnScroll, { passive: true });
-window.addEventListener("resize", updateActiveNavOnScroll, { passive: true });
+let scrollRafPending = false;
+function scheduleScrollUpdate() {
+  if (scrollRafPending) return;
+  scrollRafPending = true;
+  requestAnimationFrame(() => {
+    scrollRafPending = false;
+    updateActiveNavOnScroll();
+  });
+}
+
+window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
+window.addEventListener("resize", scheduleScrollUpdate, { passive: true });
 updateActiveNavOnScroll();
+
+// Scroll-triggered reveal choreography
+const revealItems = [...document.querySelectorAll(".reveal")];
+if (revealItems.length > 0) {
+  if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+    revealItems.forEach((el) => el.classList.add("is-visible"));
+  } else {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -36px 0px" }
+    );
+    revealItems.forEach((el) => revealObserver.observe(el));
+  }
+}
+
+// Cursor-reactive border/surface glow on desktop cards
+if (!prefersReducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  document.querySelectorAll(".glow-card").forEach((card) => {
+    card.addEventListener("pointermove", (event) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+      card.style.setProperty("--my", `${event.clientY - rect.top}px`);
+    });
+  });
+}
+
+// Transformation photo lightbox
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightboxImg");
+const lightboxBadge = document.getElementById("lightboxBadge");
+const lightboxCounter = document.getElementById("lightboxCounter");
+const lightboxClose = document.getElementById("lightboxClose");
+const lightboxPrev = document.getElementById("lightboxPrev");
+const lightboxNext = document.getElementById("lightboxNext");
+const transformTriggers = [...document.querySelectorAll(".transform-trigger")];
+
+if (lightbox && lightboxImg && transformTriggers.length > 0) {
+  let activeIndex = 0;
+  let lastTrigger = null;
+
+  function renderLightbox(index) {
+    activeIndex = (index + transformTriggers.length) % transformTriggers.length;
+    const trigger = transformTriggers[activeIndex];
+    const img = trigger.querySelector("img");
+    const cardTag = trigger.parentElement.querySelector(".transform-tag");
+    const isAfter = cardTag && cardTag.classList.contains("tag-after");
+    const dict = TRANSLATIONS[currentLang];
+
+    if (img) {
+      lightboxImg.src = img.currentSrc || img.src;
+      lightboxImg.alt = img.alt;
+    }
+    if (lightboxBadge) {
+      lightboxBadge.textContent = isAfter ? dict.tagAfter : dict.tagBefore;
+      lightboxBadge.className = `transform-tag ${isAfter ? "tag-after" : "tag-before"}`;
+    }
+    if (lightboxCounter) {
+      lightboxCounter.textContent = `${activeIndex + 1} / ${transformTriggers.length}`;
+    }
+  }
+
+  function openLightbox(index, triggerEl) {
+    lastTrigger = triggerEl;
+    renderLightbox(index);
+    lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+    lightboxClose?.focus();
+  }
+
+  function closeLightbox() {
+    if (lightbox.hidden) return;
+    lightbox.hidden = true;
+    document.body.style.overflow = "";
+    lastTrigger?.focus();
+  }
+
+  transformTriggers.forEach((trigger, idx) => {
+    trigger.addEventListener("click", () => openLightbox(idx, trigger));
+  });
+
+  lightboxClose?.addEventListener("click", closeLightbox);
+  lightboxPrev?.addEventListener("click", () => renderLightbox(activeIndex - 1));
+  lightboxNext?.addEventListener("click", () => renderLightbox(activeIndex + 1));
+
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (lightbox.hidden) return;
+    if (event.key === "Escape") closeLightbox();
+    else if (event.key === "ArrowLeft") renderLightbox(activeIndex - 1);
+    else if (event.key === "ArrowRight") renderLightbox(activeIndex + 1);
+  });
+}
 
 // Subtle 3D portrait tilt on desktop pointers
 const portrait = document.querySelector(".portrait-wrap");
@@ -277,99 +396,5 @@ if (
   portrait.addEventListener("pointerleave", () => {
     portraitFrame.style.setProperty("--photo-rx", "0deg");
     portraitFrame.style.setProperty("--photo-ry", "0deg");
-  });
-}
-
-// Top scroll progress bar
-const scrollProgress = document.getElementById("scrollProgress");
-if (scrollProgress) {
-  const updateProgress = () => {
-    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-    const ratio = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
-    scrollProgress.style.transform = `scaleX(${ratio})`;
-  };
-  window.addEventListener("scroll", updateProgress, { passive: true });
-  window.addEventListener("resize", updateProgress, { passive: true });
-  updateProgress();
-}
-
-// Subtle staggered scroll-reveal animations
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const revealTargets = document.querySelectorAll(
-  ".section-heading, .section-intro, .transform-card, .reels-block, .guide-showcase, .about-card, .social-card"
-);
-
-if (revealTargets.length > 0 && !reducedMotion && "IntersectionObserver" in window) {
-  revealTargets.forEach((el, index) => {
-    el.classList.add("reveal");
-    if (el.matches(".transform-card, .about-card, .social-card")) {
-      el.style.setProperty("--reveal-delay", `${(index % 4) * 70}ms`);
-    }
-  });
-
-  const revealObserver = new IntersectionObserver(
-    (entries, obs) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        obs.unobserve(entry.target);
-      });
-    },
-    { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
-  );
-
-  revealTargets.forEach((el) => revealObserver.observe(el));
-}
-
-// Fullscreen lightbox preview for transformation photos
-const lightbox = document.getElementById("lightbox");
-const lightboxImg = document.getElementById("lightboxImg");
-const lightboxCaption = document.getElementById("lightboxCaption");
-const lightboxClose = document.getElementById("lightboxClose");
-
-if (lightbox && lightboxImg && lightboxCaption) {
-  let lastTrigger = null;
-
-  const closeLightbox = () => {
-    if (lightbox.hidden) return;
-    lightbox.hidden = true;
-    lightboxImg.removeAttribute("src");
-    document.body.style.overflow = "";
-    lastTrigger?.focus();
-  };
-
-  document.querySelectorAll(".transform-card").forEach((card) => {
-    card.setAttribute("tabindex", "0");
-    card.setAttribute("role", "button");
-
-    const openCard = () => {
-      const img = card.querySelector("img");
-      const tag = card.querySelector(".transform-tag");
-      if (!img) return;
-      lastTrigger = card;
-      lightboxImg.src = img.currentSrc || img.src;
-      lightboxImg.alt = img.alt || "Transformation photo";
-      lightboxCaption.textContent = tag ? tag.textContent.trim() : "";
-      lightboxCaption.hidden = !lightboxCaption.textContent;
-      lightbox.hidden = false;
-      document.body.style.overflow = "hidden";
-      lightboxClose?.focus();
-    };
-
-    card.addEventListener("click", openCard);
-    card.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        openCard();
-      }
-    });
-  });
-
-  lightboxClose?.addEventListener("click", closeLightbox);
-  lightbox.addEventListener("click", (event) => {
-    if (event.target === lightbox) closeLightbox();
-  });
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeLightbox();
   });
 }
