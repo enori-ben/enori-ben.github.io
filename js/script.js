@@ -1,8 +1,160 @@
 const root = document.documentElement;
 const themeToggle = document.getElementById("themeToggle");
+const langToggle = document.getElementById("langToggle");
+const langLabel = document.getElementById("langLabel");
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
-const yearEl = document.getElementById("year");
+
+// Translations (English / Arabic)
+const TRANSLATIONS = {
+  en: {
+    pageTitle: "NourEddine BenAttous | Official Website",
+    langButton: "عربي",
+    langAria: "Switch to Arabic",
+    navHome: "Home",
+    navTransform: "Transformation",
+    navGuide: "Training Guide",
+    navAbout: "About",
+    navLinks: "Links",
+    heroBadge: "Official Portfolio • Algeria 🇩🇿",
+    heroTitle: "NourEddine <span>BenAttous</span>",
+    heroSubtitle: "MSc Student in AI & Data Science",
+    heroLead: "Building practical tools across machine learning, data science, and Android — and sharing structured physique training through Ennori Performance.",
+    skill1: "AI & Machine Learning",
+    skill2: "Data Science",
+    skill3: "Android Development",
+    heroCtaGuide: "Training Guide",
+    heroCtaTransform: "My Transformation",
+    portraitNote: "Build. Learn. Improve.",
+    transformKicker: "REAL PROGRESS",
+    transformTitle: "Physique Transformation",
+    transformIntro: "Real, natural progress built through consistency and the exact structured principles inside The Aesthetic Blueprint.",
+    tagBefore: "BEFORE",
+    tagAfter: "AFTER",
+    reelsTitle: "Video Proof on Instagram Reels",
+    reelsHint: "Tap to watch on Instagram",
+    reel1: "Transformation Reel 01",
+    reel2: "Transformation Reel 02",
+    reel3: "Transformation Reel 03",
+    reelSub: "Instagram Video",
+    guideKicker: "ENNORI PERFORMANCE",
+    guideEdition: "34-PAGE PDF GUIDE",
+    guideOfficial: "OFFICIAL EDITION",
+    guideHeadline: "A complete, structured roadmap to building an aesthetic physique.",
+    guideSummary: "Built from years of consistent training — covering the exact split, exercise execution principles, and practical substitutions you can follow in any gym.",
+    guideFeat1: "Complete hypertrophy split (Chest/Tri, Back/Rear Delt, Shoulders/Bi, Legs)",
+    guideFeat2: "Training breakdown, key definitions & progression rules",
+    guideFeat3: "Smart exercise substitutions for any gym equipment",
+    guideFeat4: "Clean 34-page printable PDF for phone & desktop",
+    orderWa: "Order via WhatsApp",
+    instaDm: "Instagram DM",
+    aboutKicker: "ABOUT ME",
+    aboutTitle: "Curious by nature, disciplined by habit.",
+    about1Title: "AI & Data Science",
+    about1Desc: "Pursuing an MSc in Artificial Intelligence & Data Science, turning theory into useful data-driven systems.",
+    about2Title: "Software & Android",
+    about2Desc: "Designing simple, fast applications across Android and the web with a focus on clean user experience.",
+    about3Title: "Ennori Performance",
+    about3Desc: "Sharing structured strength training principles and practical fitness blueprints built from consistency.",
+    linksKicker: "OFFICIAL CHANNELS",
+    linksTitle: "Connect With Me",
+    footerTagline: "Build <span>•</span> Learn <span>•</span> Improve",
+    footerCopy: (y) => `© ${y} NourEddine BenAttous. All rights reserved.`
+  },
+  ar: {
+    pageTitle: "نورالدين بن عتوس | الموقع الرسمي",
+    langButton: "EN",
+    langAria: "Switch to English",
+    navHome: "الرئيسية",
+    navTransform: "التحوّل",
+    navGuide: "دليل التمارين",
+    navAbout: "عني",
+    navLinks: "الروابط",
+    heroBadge: "الموقع الرسمي • الجزائر 🇩🇿",
+    heroTitle: "نورالدين <span>بن عتوس</span>",
+    heroSubtitle: "طالب ماجستير في الذكاء الاصطناعي وعلوم البيانات",
+    heroLead: "أطوّر حلولاً عملية في تعلّم الآلة وعلوم البيانات وتطبيقات أندرويد — وأشارك برامج تدريبية منظّمة لبناء جسم متناسق عبر Ennori Performance.",
+    skill1: "الذكاء الاصطناعي وتعلّم الآلة",
+    skill2: "علوم البيانات",
+    skill3: "تطوير تطبيقات أندرويد",
+    heroCtaGuide: "دليل التمارين",
+    heroCtaTransform: "قصة التحوّل",
+    portraitNote: "ابنِ. تعلّم. تطوّر.",
+    transformKicker: "نتائج حقيقية",
+    transformTitle: "تحوّل الجسم",
+    transformIntro: "تطوّر طبيعي وحقيقي مبني على الاستمرارية ونفس المبادئ المنظّمة الموجودة داخل دليل The Aesthetic Blueprint.",
+    tagBefore: "قبل",
+    tagAfter: "بعد",
+    reelsTitle: "مقاطع فيديو التحوّل على إنستغرام",
+    reelsHint: "اضغط للمشاهدة على إنستغرام",
+    reel1: "فيديو التحوّل 01",
+    reel2: "فيديو التحوّل 02",
+    reel3: "فيديو التحوّل 03",
+    reelSub: "فيديو إنستغرام",
+    guideKicker: "ENNORI PERFORMANCE",
+    guideEdition: "دليل PDF من 34 صفحة",
+    guideOfficial: "النسخة الرسمية",
+    guideHeadline: "خطة كاملة ومنظّمة لبناء جسم متناسق ورياضي.",
+    guideSummary: "مبني على سنوات من التدريب المستمر — يغطي تقسيمة التمارين الدقيقة، مبادئ الأداء الصحيح، والبدائل العملية لأي قاعة رياضة.",
+    guideFeat1: "تقسيمة تضخيم عضلي كاملة (صدر/تراي، ظهر/كتف خلفي، أكتاف/باي، أرجل)",
+    guideFeat2: "شرح مفصّل للتدريب، المصطلحات الأساسية، وقواعد التدرّج في الأوزان",
+    guideFeat3: "بدائل ذكية للتمارين تناسب أي أجهزة متوفرة في قاعتك",
+    guideFeat4: "ملف PDF أنيق من 34 صفحة جاهز للقراءة على الهاتف والحاسوب",
+    orderWa: "اطلب عبر واتساب",
+    instaDm: "راسلني على إنستغرام",
+    aboutKicker: "نبذة عني",
+    aboutTitle: "فضولي بالفطرة، منضبط بالعادة.",
+    about1Title: "الذكاء الاصطناعي وعلوم البيانات",
+    about1Desc: "أدرس الماجستير في الذكاء الاصطناعي وعلوم البيانات، وأركّز على تحويل النظريات إلى أنظمة عملية مفيدة.",
+    about2Title: "البرمجة وأندرويد",
+    about2Desc: "أصمّم تطبيقات بسيطة وسريعة على أندرويد والويب مع اهتمام كبير بتجربة المستخدم النظيفة.",
+    about3Title: "Ennori Performance",
+    about3Desc: "أشارك أسس التدريب المنظّم وبرامج اللياقة العملية المبنية على الالتزام والاستمرارية.",
+    linksKicker: "القنوات الرسمية",
+    linksTitle: "تواصل معي",
+    footerTagline: "ابنِ <span>•</span> تعلّم <span>•</span> تطوّر",
+    footerCopy: (y) => `© ${y} نورالدين بن عتوس. جميع الحقوق محفوظة.`
+  }
+};
+
+const LANG_KEY = "enori-portfolio-lang";
+let currentLang = localStorage.getItem(LANG_KEY) === "ar" ? "ar" : "en";
+
+function applyLanguage(lang) {
+  currentLang = lang === "ar" ? "ar" : "en";
+  const dict = TRANSLATIONS[currentLang];
+  const currentYear = new Date().getFullYear();
+
+  root.lang = currentLang;
+  root.dir = currentLang === "ar" ? "rtl" : "ltr";
+  document.title = dict.pageTitle;
+
+  if (langLabel) langLabel.textContent = dict.langButton;
+  if (langToggle) langToggle.setAttribute("aria-label", dict.langAria);
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.dataset.i18n;
+    const value = dict[key];
+    if (typeof value === "function") {
+      el.textContent = value(currentYear);
+    } else if (typeof value === "string") {
+      if (el.dataset.i18nHtml === "true") {
+        el.innerHTML = value;
+      } else {
+        el.textContent = value;
+      }
+    }
+  });
+}
+
+if (langToggle) {
+  langToggle.addEventListener("click", () => {
+    const nextLang = currentLang === "ar" ? "en" : "ar";
+    localStorage.setItem(LANG_KEY, nextLang);
+    applyLanguage(nextLang);
+  });
+}
+applyLanguage(currentLang);
 
 // Theme management (defaults to dark)
 const THEME_KEY = "enori-portfolio-theme";
@@ -66,9 +218,9 @@ if (menuToggle && navLinks) {
   });
 }
 
-// Active section indicator
-const sections = document.querySelectorAll("main section[id]");
-const navItems = document.querySelectorAll(".nav-link");
+// Active section indicator (scroll-spy that handles bottom section reliably)
+const sections = [...document.querySelectorAll("main section[id]")];
+const navItems = [...document.querySelectorAll(".nav-link")];
 
 function setActiveNav(sectionId) {
   navItems.forEach((item) => {
@@ -76,35 +228,32 @@ function setActiveNav(sectionId) {
   });
 }
 
-if ("IntersectionObserver" in window && sections.length > 0) {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActiveNav(entry.target.id);
-        }
-      });
-    },
-    { rootMargin: "-35% 0px -55% 0px" }
-  );
+function updateActiveNavOnScroll() {
+  if (sections.length === 0) return;
 
-  sections.forEach((section) => observer.observe(section));
+  const atBottom =
+    Math.ceil(window.innerHeight + window.scrollY) >=
+    document.documentElement.scrollHeight - 40;
 
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
-        setActiveNav(sections[sections.length - 1].id);
-      }
-    },
-    { passive: true }
-  );
+  if (atBottom) {
+    setActiveNav(sections[sections.length - 1].id);
+    return;
+  }
+
+  const probeY = window.scrollY + Math.min(220, window.innerHeight * 0.35);
+  let activeId = sections[0].id;
+
+  for (const section of sections) {
+    if (section.offsetTop <= probeY) {
+      activeId = section.id;
+    }
+  }
+  setActiveNav(activeId);
 }
 
-// Footer year
-if (yearEl) {
-  yearEl.textContent = new Date().getFullYear();
-}
+window.addEventListener("scroll", updateActiveNavOnScroll, { passive: true });
+window.addEventListener("resize", updateActiveNavOnScroll, { passive: true });
+updateActiveNavOnScroll();
 
 // Subtle 3D portrait tilt on desktop pointers
 const portrait = document.querySelector(".portrait-wrap");

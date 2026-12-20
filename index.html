@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,27 +22,31 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <nav class="nav container" aria-label="Main navigation">
-      <a class="brand" href="#home" aria-label="enori-ben home">
+      <a class="brand" href="#home" aria-label="enori-ben home" dir="ltr">
         <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
         <span>enori-ben</span>
       </a>
 
       <div class="nav-links" id="navLinks">
-        <a class="nav-link active" href="#home">Home</a>
-        <a class="nav-link" href="#transformation">Transformation</a>
-        <a class="nav-link" href="#guide">Training Guide</a>
-        <a class="nav-link" href="#about">About</a>
-        <a class="nav-link" href="#links">Links</a>
+        <a class="nav-link active" href="#home" data-i18n="navHome">Home</a>
+        <a class="nav-link" href="#transformation" data-i18n="navTransform">Transformation</a>
+        <a class="nav-link" href="#guide" data-i18n="navGuide">Training Guide</a>
+        <a class="nav-link" href="#about" data-i18n="navAbout">About</a>
+        <a class="nav-link" href="#links" data-i18n="navLinks">Links</a>
       </div>
 
       <div class="nav-controls">
+        <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch to Arabic" title="Switch language">
+          <span id="langLabel">عربي</span>
+        </button>
+
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Toggle theme">
           <svg class="theme-icon sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -66,33 +70,33 @@
       <div class="hero-copy">
         <p class="eyebrow-pill">
           <span class="status-dot" aria-hidden="true"></span>
-          Official Portfolio • Algeria 🇩🇿
+          <span data-i18n="heroBadge">Official Portfolio • Algeria 🇩🇿</span>
         </p>
 
-        <h1>NourEddine <span>BenAttous</span></h1>
+        <h1 data-i18n="heroTitle" data-i18n-html="true">NourEddine <span>BenAttous</span></h1>
 
-        <p class="hero-subtitle">
+        <p class="hero-subtitle" data-i18n="heroSubtitle">
           MSc Student in AI &amp; Data Science
         </p>
 
-        <p class="hero-lead">
+        <p class="hero-lead" data-i18n="heroLead">
           Building practical tools across machine learning, data science, and Android — and sharing structured physique training through Ennori Performance.
         </p>
 
         <div class="skill-pills" aria-label="Core areas">
-          <span>AI &amp; Machine Learning</span>
-          <span>Data Science</span>
-          <span>Android Development</span>
+          <span data-i18n="skill1">AI &amp; Machine Learning</span>
+          <span data-i18n="skill2">Data Science</span>
+          <span data-i18n="skill3">Android Development</span>
         </div>
 
         <div class="hero-actions">
           <a class="button button-primary" href="#guide">
-            Training Guide
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <span data-i18n="heroCtaGuide">Training Guide</span>
+            <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14M12 5l7 7-7 7"></path>
             </svg>
           </a>
-          <a class="button button-secondary" href="#transformation">
+          <a class="button button-secondary" href="#transformation" data-i18n="heroCtaTransform">
             My Transformation
           </a>
         </div>
@@ -106,7 +110,7 @@
             loading="eager"
             decoding="async"
           >
-          <span class="portrait-note">Build. Learn. Improve.</span>
+          <span class="portrait-note" data-i18n="portraitNote">Build. Learn. Improve.</span>
         </div>
         <span class="portrait-outline" aria-hidden="true"></span>
       </div>
@@ -115,41 +119,41 @@
     <section class="section container" id="transformation">
       <div class="section-heading">
         <p class="section-kicker">
-          <span></span> REAL PROGRESS
+          <span></span> <em class="kicker-text" data-i18n="transformKicker">REAL PROGRESS</em>
         </p>
-        <h2>Physique Transformation</h2>
+        <h2 data-i18n="transformTitle">Physique Transformation</h2>
       </div>
 
-      <p class="section-intro">
+      <p class="section-intro" data-i18n="transformIntro">
         Real, natural progress built through consistency and the exact structured principles inside The Aesthetic Blueprint.
       </p>
 
       <div class="transformation-grid">
         <figure class="transform-card">
           <img src="assets/transformation/before-1.jpg" alt="Before transformation — early bicep pose" loading="lazy" decoding="async">
-          <figcaption class="transform-tag tag-before">BEFORE</figcaption>
+          <figcaption class="transform-tag tag-before" data-i18n="tagBefore">BEFORE</figcaption>
         </figure>
 
         <figure class="transform-card">
           <img src="assets/transformation/before-2.jpg" alt="Before transformation — early side pose" loading="lazy" decoding="async">
-          <figcaption class="transform-tag tag-before">BEFORE</figcaption>
+          <figcaption class="transform-tag tag-before" data-i18n="tagBefore">BEFORE</figcaption>
         </figure>
 
         <figure class="transform-card">
           <img src="assets/transformation/after-front.jpg" alt="After transformation — front physique pose" loading="lazy" decoding="async">
-          <figcaption class="transform-tag tag-after">AFTER</figcaption>
+          <figcaption class="transform-tag tag-after" data-i18n="tagAfter">AFTER</figcaption>
         </figure>
 
         <figure class="transform-card">
           <img src="assets/transformation/after-bicep.jpg" alt="After transformation — bicep pose" loading="lazy" decoding="async">
-          <figcaption class="transform-tag tag-after">AFTER</figcaption>
+          <figcaption class="transform-tag tag-after" data-i18n="tagAfter">AFTER</figcaption>
         </figure>
       </div>
 
       <div class="reels-block">
         <div class="reels-header">
-          <h3>Video Proof on Instagram Reels</h3>
-          <span>Tap to watch on Instagram</span>
+          <h3 data-i18n="reelsTitle">Video Proof on Instagram Reels</h3>
+          <span data-i18n="reelsHint">Tap to watch on Instagram</span>
         </div>
 
         <div class="reels-grid">
@@ -163,8 +167,8 @@
               </svg>
             </span>
             <span class="reel-meta">
-              <strong>Transformation Reel 01</strong>
-              <small>Instagram Video</small>
+              <strong data-i18n="reel1">Transformation Reel 01</strong>
+              <small data-i18n="reelSub">Instagram Video</small>
             </span>
             <span class="social-arrow" aria-hidden="true">↗</span>
           </a>
@@ -179,8 +183,8 @@
               </svg>
             </span>
             <span class="reel-meta">
-              <strong>Transformation Reel 02</strong>
-              <small>Instagram Video</small>
+              <strong data-i18n="reel2">Transformation Reel 02</strong>
+              <small data-i18n="reelSub">Instagram Video</small>
             </span>
             <span class="social-arrow" aria-hidden="true">↗</span>
           </a>
@@ -195,8 +199,8 @@
               </svg>
             </span>
             <span class="reel-meta">
-              <strong>Transformation Reel 03</strong>
-              <small>Instagram Video</small>
+              <strong data-i18n="reel3">Transformation Reel 03</strong>
+              <small data-i18n="reelSub">Instagram Video</small>
             </span>
             <span class="social-arrow" aria-hidden="true">↗</span>
           </a>
@@ -207,7 +211,7 @@
     <section class="section container" id="guide">
       <div class="section-heading">
         <p class="section-kicker">
-          <span></span> ENNORI PERFORMANCE
+          <span></span> <em class="kicker-text" data-i18n="guideKicker">ENNORI PERFORMANCE</em>
         </p>
         <h2>The Aesthetic Blueprint</h2>
       </div>
@@ -220,36 +224,36 @@
             loading="lazy"
             decoding="async"
           >
-          <span class="guide-edition">34-PAGE PDF GUIDE</span>
+          <span class="guide-edition" data-i18n="guideEdition">34-PAGE PDF GUIDE</span>
         </div>
 
         <div class="guide-details">
           <div class="guide-badges">
-            <span class="work-badge">OFFICIAL EDITION</span>
+            <span class="work-badge" data-i18n="guideOfficial">OFFICIAL EDITION</span>
           </div>
 
-          <h3>A complete, structured roadmap to building an aesthetic physique.</h3>
+          <h3 data-i18n="guideHeadline">A complete, structured roadmap to building an aesthetic physique.</h3>
 
-          <p class="guide-summary">
+          <p class="guide-summary" data-i18n="guideSummary">
             Built from years of consistent training — covering the exact split, exercise execution principles, and practical substitutions you can follow in any gym.
           </p>
 
           <ul class="guide-features">
             <li>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              Complete hypertrophy split (Chest/Tri, Back/Rear Delt, Shoulders/Bi, Legs)
+              <span data-i18n="guideFeat1">Complete hypertrophy split (Chest/Tri, Back/Rear Delt, Shoulders/Bi, Legs)</span>
             </li>
             <li>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              Training breakdown, key definitions &amp; progression rules
+              <span data-i18n="guideFeat2">Training breakdown, key definitions &amp; progression rules</span>
             </li>
             <li>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              Smart exercise substitutions for any gym equipment
+              <span data-i18n="guideFeat3">Smart exercise substitutions for any gym equipment</span>
             </li>
             <li>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              Clean 34-page printable PDF for phone &amp; desktop
+              <span data-i18n="guideFeat4">Clean 34-page printable PDF for phone &amp; desktop</span>
             </li>
           </ul>
 
@@ -264,9 +268,9 @@
               <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.96L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.88-9.89 9.88zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35z"></path>
               </svg>
-              Order via WhatsApp
+              <span data-i18n="orderWa">Order via WhatsApp</span>
             </a>
-            <a class="button button-secondary" href="https://www.instagram.com/enori.benattous/" target="_blank" rel="noopener noreferrer">
+            <a class="button button-secondary" href="https://www.instagram.com/enori.benattous/" target="_blank" rel="noopener noreferrer" data-i18n="instaDm">
               Instagram DM
             </a>
           </div>
@@ -277,23 +281,23 @@
     <section class="section container" id="about">
       <div class="section-heading">
         <p class="section-kicker">
-          <span></span> ABOUT ME
+          <span></span> <em class="kicker-text" data-i18n="aboutKicker">ABOUT ME</em>
         </p>
-        <h2>Curious by nature, disciplined by habit.</h2>
+        <h2 data-i18n="aboutTitle">Curious by nature, disciplined by habit.</h2>
       </div>
 
       <div class="about-grid">
         <div class="about-card">
-          <h3>AI &amp; Data Science</h3>
-          <p>Pursuing an MSc in Artificial Intelligence &amp; Data Science, turning theory into useful data-driven systems.</p>
+          <h3 data-i18n="about1Title">AI &amp; Data Science</h3>
+          <p data-i18n="about1Desc">Pursuing an MSc in Artificial Intelligence &amp; Data Science, turning theory into useful data-driven systems.</p>
         </div>
         <div class="about-card">
-          <h3>Software &amp; Android</h3>
-          <p>Designing simple, fast applications across Android and the web with a focus on clean user experience.</p>
+          <h3 data-i18n="about2Title">Software &amp; Android</h3>
+          <p data-i18n="about2Desc">Designing simple, fast applications across Android and the web with a focus on clean user experience.</p>
         </div>
         <div class="about-card">
-          <h3>Ennori Performance</h3>
-          <p>Sharing structured strength training principles and practical fitness blueprints built from consistency.</p>
+          <h3 data-i18n="about3Title">Ennori Performance</h3>
+          <p data-i18n="about3Desc">Sharing structured strength training principles and practical fitness blueprints built from consistency.</p>
         </div>
       </div>
     </section>
@@ -301,9 +305,9 @@
     <section class="section container" id="links">
       <div class="section-heading">
         <p class="section-kicker">
-          <span></span> OFFICIAL CHANNELS
+          <span></span> <em class="kicker-text" data-i18n="linksKicker">OFFICIAL CHANNELS</em>
         </p>
-        <h2>Connect With Me</h2>
+        <h2 data-i18n="linksTitle">Connect With Me</h2>
       </div>
 
       <div class="link-grid">
@@ -320,7 +324,7 @@
           </span>
           <span class="social-meta">
             <strong>Instagram</strong>
-            <small>@enori.benattous</small>
+            <small dir="ltr">@enori.benattous</small>
           </span>
           <span class="social-arrow" aria-hidden="true">↗</span>
         </a>
@@ -336,7 +340,7 @@
           </span>
           <span class="social-meta">
             <strong>WhatsApp</strong>
-            <small>+213 554 22 79 57</small>
+            <small dir="ltr">+213 554 22 79 57</small>
           </span>
           <span class="social-arrow" aria-hidden="true">↗</span>
         </a>
@@ -352,7 +356,7 @@
           </span>
           <span class="social-meta">
             <strong>TikTok</strong>
-            <small>@enori.benattous</small>
+            <small dir="ltr">@enori.benattous</small>
           </span>
           <span class="social-arrow" aria-hidden="true">↗</span>
         </a>
@@ -368,7 +372,7 @@
           </span>
           <span class="social-meta">
             <strong>GitHub</strong>
-            <small>@enori-ben</small>
+            <small dir="ltr">@enori-ben</small>
           </span>
           <span class="social-arrow" aria-hidden="true">↗</span>
         </a>
@@ -378,12 +382,12 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <a class="brand footer-brand" href="#home">
+      <a class="brand footer-brand" href="#home" dir="ltr">
         <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
         <span>enori-ben</span>
       </a>
-      <p>Build <span>•</span> Learn <span>•</span> Improve</p>
-      <small>&copy; <span id="year"></span> NourEddine BenAttous. All rights reserved.</small>
+      <p data-i18n="footerTagline" data-i18n-html="true">Build <span>•</span> Learn <span>•</span> Improve</p>
+      <small data-i18n="footerCopy">&copy; <span id="year"></span> NourEddine BenAttous. All rights reserved.</small>
     </div>
   </footer>
 </body>

@@ -162,6 +162,31 @@ h1, h2, h3 {
   gap: 10px;
 }
 
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: "Cairo", "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.lang-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--surface-hover);
+}
+
 .theme-toggle {
   display: inline-flex;
   align-items: center;
@@ -200,12 +225,12 @@ h1, h2, h3 {
   height: 13px;
   border-radius: 50%;
   background: var(--accent);
-  transform: translateX(0);
+  transform: translateX(17px);
   transition: transform 0.22s ease;
 }
 
 :root[data-theme="light"] .toggle-knob {
-  transform: translateX(17px);
+  transform: translateX(0);
 }
 
 .menu-toggle {
@@ -455,6 +480,10 @@ h1 span {
   height: 2px;
   background: var(--accent);
   border-radius: 4px;
+}
+
+.kicker-text {
+  font-style: normal;
 }
 
 h2 {
@@ -1036,6 +1065,91 @@ h2 {
   }
 
   .footer-inner small {
+    text-align: center;
+  }
+}
+
+/* RTL / Arabic Support */
+[dir="rtl"] body {
+  font-family: "Cairo", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] .section-kicker,
+[dir="rtl"] .transform-tag,
+[dir="rtl"] .guide-edition,
+[dir="rtl"] .work-badge {
+  font-family: "Cairo", "Space Grotesk", sans-serif;
+  letter-spacing: 0;
+}
+
+[dir="rtl"] .brand,
+[dir="rtl"] .brand-mark {
+  font-family: "Space Grotesk", sans-serif;
+  direction: ltr;
+}
+
+[dir="rtl"] .btn-arrow {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .social-arrow {
+  margin-left: 0;
+  margin-right: auto;
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .social-card:hover .social-arrow,
+[dir="rtl"] .reel-card:hover .social-arrow {
+  transform: scaleX(-1) translate(2px, -2px);
+}
+
+[dir="rtl"] .portrait-wrap {
+  margin-right: 0;
+  margin-left: 10px;
+}
+
+[dir="rtl"] .portrait-outline {
+  right: auto;
+  left: -12px;
+}
+
+[dir="rtl"] .transform-tag {
+  left: auto;
+  right: 12px;
+}
+
+[dir="rtl"] .guide-edition {
+  left: auto;
+  right: 12px;
+}
+
+[dir="rtl"] .portrait-note {
+  right: auto;
+  left: 14px;
+  font-family: "Cairo", "Space Grotesk", sans-serif;
+}
+
+[dir="rtl"] .toggle-knob {
+  transform: translateX(-17px);
+}
+
+:root[data-theme="light"][dir="rtl"] .toggle-knob {
+  transform: translateX(0);
+}
+
+[dir="rtl"] .footer-inner small {
+  text-align: left;
+}
+
+@media (max-width: 680px) {
+  [dir="rtl"] .portrait-wrap {
+    margin-left: 0;
+  }
+
+  [dir="rtl"] .footer-inner small {
     text-align: center;
   }
 }
