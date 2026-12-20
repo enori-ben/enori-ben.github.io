@@ -279,3 +279,97 @@ if (
     portraitFrame.style.setProperty("--photo-ry", "0deg");
   });
 }
+
+// Top scroll progress bar
+const scrollProgress = document.getElementById("scrollProgress");
+if (scrollProgress) {
+  const updateProgress = () => {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+    scrollProgress.style.transform = `scaleX(${ratio})`;
+  };
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  window.addEventListener("resize", updateProgress, { passive: true });
+  updateProgress();
+}
+
+// Subtle staggered scroll-reveal animations
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const revealTargets = document.querySelectorAll(
+  ".section-heading, .section-intro, .transform-card, .reels-block, .guide-showcase, .about-card, .social-card"
+);
+
+if (revealTargets.length > 0 && !reducedMotion && "IntersectionObserver" in window) {
+  revealTargets.forEach((el, index) => {
+    el.classList.add("reveal");
+    if (el.matches(".transform-card, .about-card, .social-card")) {
+      el.style.setProperty("--reveal-delay", `${(index % 4) * 70}ms`);
+    }
+  });
+
+  const revealObserver = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        obs.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+  );
+
+  revealTargets.forEach((el) => revealObserver.observe(el));
+}
+
+// Fullscreen lightbox preview for transformation photos
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightboxImg");
+const lightboxCaption = document.getElementById("lightboxCaption");
+const lightboxClose = document.getElementById("lightboxClose");
+
+if (lightbox && lightboxImg && lightboxCaption) {
+  let lastTrigger = null;
+
+  const closeLightbox = () => {
+    if (lightbox.hidden) return;
+    lightbox.hidden = true;
+    lightboxImg.removeAttribute("src");
+    document.body.style.overflow = "";
+    lastTrigger?.focus();
+  };
+
+  document.querySelectorAll(".transform-card").forEach((card) => {
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("role", "button");
+
+    const openCard = () => {
+      const img = card.querySelector("img");
+      const tag = card.querySelector(".transform-tag");
+      if (!img) return;
+      lastTrigger = card;
+      lightboxImg.src = img.currentSrc || img.src;
+      lightboxImg.alt = img.alt || "Transformation photo";
+      lightboxCaption.textContent = tag ? tag.textContent.trim() : "";
+      lightboxCaption.hidden = !lightboxCaption.textContent;
+      lightbox.hidden = false;
+      document.body.style.overflow = "hidden";
+      lightboxClose?.focus();
+    };
+
+    card.addEventListener("click", openCard);
+    card.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openCard();
+      }
+    });
+  });
+
+  lightboxClose?.addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) closeLightbox();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeLightbox();
+  });
+}
